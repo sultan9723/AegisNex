@@ -43,7 +43,9 @@ class OperationalReporter:
     use and existing tests.
     """
 
-    def __init__(self, database_path: str | Path = "aegisnex.db", *, repository: Any | None = None) -> None:
+    def __init__(
+        self, database_path: str | Path = "aegisnex.db", *, repository: Any | None = None
+    ) -> None:
         self.database_path = Path(database_path)
         self._repo = repository
         # Database initialization is now handled by PlatformRepository

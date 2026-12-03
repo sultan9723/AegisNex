@@ -206,8 +206,6 @@ async def api_demo_login(request: Request) -> Any:
     username = _os.getenv("AEGISNEX_DEMO_USERNAME", "admin")
     password = _os.getenv("AEGISNEX_DEMO_PASSWORD")
     if not password:
-        from fastapi import HTTPException
-
         raise HTTPException(
             status_code=503, detail="Demo login is not configured. Set AEGISNEX_DEMO_PASSWORD."
         )
@@ -217,8 +215,6 @@ async def api_demo_login(request: Request) -> Any:
         auth_manager.user_store.seed_default_admin()
         result = auth_manager.login(username, password)
     if result is None:
-        from fastapi import HTTPException
-
         raise HTTPException(status_code=500, detail="Demo login is unavailable")
     _user, access_token, refresh_token = result
     repo = getattr(request.app.state.services, "platform_repository", None)

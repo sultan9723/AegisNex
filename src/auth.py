@@ -463,7 +463,9 @@ class UserStore:
     def deactivate_user(self, user_id: int) -> bool:
         if self._repo is not None:
             p = self._repo.placeholder
-            self._repo._execute(f"UPDATE users SET is_active = {p} WHERE id = {p}", (False, user_id))
+            self._repo._execute(
+                f"UPDATE users SET is_active = {p} WHERE id = {p}", (False, user_id)
+            )
             return self.get_user_by_id(user_id) is not None
         with self._connect() as connection:
             cursor = connection.execute(
@@ -688,7 +690,15 @@ class UserStore:
                 SET email = {p}, display_name = {p}, is_verified = {p}, role = {p}, is_superuser = {p}, last_login = {p}
                 WHERE id = {p}
                 """,
-                (normalized_email, display_name.strip()[:64], True, normalized_role, is_superuser, now, user_id),
+                (
+                    normalized_email,
+                    display_name.strip()[:64],
+                    True,
+                    normalized_role,
+                    is_superuser,
+                    now,
+                    user_id,
+                ),
             )
             self._repo._execute(
                 f"""
@@ -776,18 +786,24 @@ class UserStore:
         if admin is None:
             if self._repo is not None:
                 p = self._repo.placeholder
-                try:
+                # Another instance/worker may have seeded it concurrently;
+                # in that case there is nothing left to do here.
+                with contextlib.suppress(Exception):
                     self._repo._execute(
                         f"""
                         INSERT INTO users (email, hashed_password, is_active, is_superuser, is_verified, role, created_at)
                         VALUES ({p}, {p}, {p}, {p}, {p}, {p}, {p})
                         """,
-                        ("admin", hash_password(env_password), True, True, True, "administrator", utc_timestamp()),
+                        (
+                            "admin",
+                            hash_password(env_password),
+                            True,
+                            True,
+                            True,
+                            "administrator",
+                            utc_timestamp(),
+                        ),
                     )
-                except Exception:
-                    # Another instance/worker seeded it concurrently; nothing
-                    # left to do here.
-                    pass
                 return
             with self._connect() as connection:
                 connection.execute(
@@ -828,7 +844,15 @@ class UserStore:
                         INSERT INTO users (email, hashed_password, is_active, is_superuser, is_verified, role, created_at)
                         VALUES ({p}, {p}, {p}, {p}, {p}, {p}, {p})
                         """,
-                        (username, hash_password(password), True, False, True, "read_only", utc_timestamp()),
+                        (
+                            username,
+                            hash_password(password),
+                            True,
+                            False,
+                            True,
+                            "read_only",
+                            utc_timestamp(),
+                        ),
                     )
                     return
                 except Exception:
