@@ -1,374 +1,333 @@
 <div align="center">
-  <img src="assets/screenshots/hero.png" alt="AegisNex" width="800">
+  <img src="assets/screenshots/hero.png" alt="AegisNex: your infrastructure, autonomously operated" width="860">
+
+  <h1>AegisNex</h1>
+
+  <p><strong>A self-hosted AI operations platform that monitors infrastructure, turns failures into incidents, and lets AI agents investigate and fix them, with policy gates and a full audit trail.</strong></p>
+
+  <p>
+    <a href="https://github.com/sultan9723/AegisNex/actions/workflows/ci.yml"><img src="https://github.com/sultan9723/AegisNex/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+    <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+    <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+    <img src="https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white" alt="LangGraph">
+    <img src="https://img.shields.io/badge/Next.js_16-000000?logo=next.js&logoColor=white" alt="Next.js 16">
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+    <img src="https://img.shields.io/badge/tests-688_passing-2ea44f" alt="688 tests passing">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT licence"></a>
+  </p>
+
+  <p>
+    <a href="#screenshots">Screenshots</a> ·
+    <a href="#how-it-works">How it works</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#engineering-highlights">Engineering</a> ·
+    <a href="docs/">Docs</a>
+  </p>
 </div>
 
-<h1 align="center">AegisNex</h1>
-
-<p align="center">
-  <em>Open-source infrastructure observability, AI-driven incident response, and autonomous remediation.</em>
-</p>
-
-<p align="center">
-  <a href="https://github.com/your-org/aegisnex/actions"><img src="https://img.shields.io/github/actions/workflow/status/your-org/aegisnex/pipeline.yml?logo=githubactions&label=CI" alt="CI"></a>
-  <img src="https://img.shields.io/badge/python-3.12-blue?logo=python" alt="Python">
-  <img src="https://img.shields.io/badge/FastAPI-0.136-009688?logo=fastapi" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Next.js-14-000000?logo=next.js" alt="Next.js">
-  <img src="https://img.shields.io/badge/LangGraph-1.2-FF6F00?logo=langchain" alt="LangGraph">
-  <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker" alt="Docker">
-  <br>
-  <img src="https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus" alt="Prometheus">
-  <img src="https://img.shields.io/badge/Grafana-F46800?logo=grafana" alt="Grafana">
-  <img src="https://img.shields.io/badge/OpenTelemetry-000000?logo=opentelemetry" alt="OpenTelemetry">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-  <img src="https://img.shields.io/github/v/release/your-org/aegisnex?logo=github" alt="Release">
-  <img src="https://img.shields.io/github/stars/your-org/aegisnex?logo=github" alt="Stars">
-</p>
-
-<p align="center">
-  <a href="#why-aegisnex">Why</a> •
-  <a href="#features">Features</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#documentation">Docs</a> •
-  <a href="#contributing">Contributing</a>
-</p>
-
 ---
 
-## Table of Contents
+## Overview
 
-- [Why AegisNex](#why-aegisnex)
-- [Features](#features)
-  - [Infrastructure Monitoring](#infrastructure-monitoring)
-  - [AI Intelligence Engine](#ai-intelligence-engine)
-  - [AI Workforce, Mission Control & Governance](#ai-workforce-mission-control--governance)
-  - [Autonomous Operations](#autonomous-operations)
-  - [Enterprise Platform](#enterprise-platform)
-  - [Compliance](#compliance)
-  - [Security Scanning Pipeline](#security-scanning-pipeline)
-  - [Frontend](#frontend)
-- [Architecture](#architecture)
-- [Quick Start](#quick-start)
-  - [Prerequisites](#prerequisites)
-  - [Backend](#backend)
-  - [Frontend](#frontend-1)
-  - [Docker](#docker)
-  - [CLI](#cli)
-- [Configuration](#configuration)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Documentation](#documentation)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
+Monitoring tools tell you **that** something broke. An engineer still has to work out why, decide what to do, and do it, often at 3 a.m.
 
----
+AegisNex closes that loop. It continuously checks hosts, containers and endpoints, records each failure as an incident, and hands it to a team of AI agents. The agents investigate using live telemetry, propose a fix, and either carry it out or queue it for human approval, depending on the risk. Every step is recorded with the reasoning and evidence behind it.
 
-## Why AegisNex
+It is built as a **multi-tenant platform** for MSP-style operations teams: one deployment serves many client organisations, with role-based access, SSO, API keys and per-client audit trails. For local use it runs as a single process on one SQLite file.
 
-Infrastructure teams today face a fractured toolchain. Monitoring in one dashboard, incidents in another, alerts in Slack, runbooks in Git, compliance in spreadsheets, and AI tools that have no connection to your actual infrastructure.
-
-**AegisNex replaces 6+ tools with one cohesive platform.**
-
-| Problem | How AegisNex Solves It |
+| | |
 |---|---|
-| Fragmented monitoring across tools | Unified observability — system metrics, containers, HTTP/SSL/TCP/DNS, all in one place |
-| Alert fatigue from noisy notifications | AI-powered risk scoring and policy gates filter signal from noise |
-| Manual incident response slows remediation | LangGraph engine plans, executes, verifies, and learns from every incident |
-| Multiple dashboards with no single pane of glass | Next.js dashboard + Grafana + CLI — three interfaces, one backend |
-| AI tools disconnected from operations | AI engine has direct access to monitoring, containers, incidents, and runbooks |
-| Compliance audits require manual evidence gathering | 5 built-in frameworks (ISO 27001, SOC 2, NIST, CIS, OWASP) with automated assessments |
-| No audit trail for infrastructure changes | Every action logged via OpenTelemetry instrumentation |
-
-AegisNex is **self-hosted, open-source, and multi-tenant**. No vendor lock-in, no per-seat licensing, no data leaving your network.
+| **Backend** | ~46k lines of Python · 263 REST endpoints · 6 WebSocket streams |
+| **Frontend** | ~18k lines of TypeScript · 22 Next.js pages |
+| **AI** | 15-node LangGraph workflow · 5 LLM providers · supervisor + 7 domain agents |
+| **Quality** | 688 automated tests · Ruff lint + format · CI on every push |
 
 ---
 
-## Features
+## Screenshots
 
-### Infrastructure Monitoring
+All screenshots below come from a local build of this repository with live monitoring targets. One target is a deliberately failing service, and the incident it produces is real.
 
-Real-time visibility across your entire stack. The `MonitoringEngine` collects system metrics via `psutil`, tracks Docker container states, and runs health checks against HTTP endpoints, SSL certificates, TCP ports, and DNS records. All data flows to a Prometheus exporter and 4 pre-built Grafana dashboards.
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/dashboard-overview.png" alt="Command Center dashboard"><br><sub><b>Command Center:</b> live host health, active incidents and activity feed</sub></td>
+    <td width="50%"><img src="assets/screenshots/incidents.png" alt="Incidents"><br><sub><b>Incidents:</b> a failing HTTP target becomes a high-severity incident assigned to a client</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/ai-workforce.png" alt="AI Workforce"><br><sub><b>AI Workforce:</b> agents with lifecycle state, trust score, success rate and cost</sub></td>
+    <td><img src="assets/screenshots/mission-control.png" alt="Mission Control"><br><sub><b>Mission Control:</b> every AI request tracked as a replayable execution</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/ai-chat.png" alt="AI Workspace"><br><sub><b>AI Workspace:</b> ask questions about your infrastructure; tools, runbooks and policies in one place</sub></td>
+    <td><img src="assets/screenshots/infrastructure.png" alt="Infrastructure"><br><sub><b>Infrastructure:</b> CPU, memory, disk, network and system details</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/clients.png" alt="Clients"><br><sub><b>Clients:</b> multi-tenant workspaces with per-client incidents and evidence</sub></td>
+    <td><img src="assets/screenshots/mcp-tools.png" alt="MCP tools"><br><sub><b>MCP server:</b> platform tools exposed to external AI clients such as Claude Desktop</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/integrations.png" alt="Integrations"><br><sub><b>Integrations:</b> LLM providers and connectors with live configuration status</sub></td>
+    <td><img src="assets/screenshots/audit-log.png" alt="Audit log"><br><sub><b>Audit log:</b> every check, login and state change, in order</sub></td>
+  </tr>
+</table>
 
-- System resource monitoring (CPU, memory, disk, network)
-- Docker container health tracking with auto-remediation
-- HTTP/HTTPS endpoint monitoring with status code validation
-- SSL certificate expiry monitoring
-- TCP port connectivity checks
-- DNS resolution health checks
-- Prometheus `/metrics` endpoint
-- 4 Grafana dashboards (infrastructure, containers, incidents, remediation)
+---
 
-### AI Intelligence Engine
+## How it works
 
-A LangGraph-based workflow engine that plans, executes, and learns from operational tasks. Unlike simple chatbots, the AegisNex AI has **tool-level access** to your infrastructure — it can check metrics, inspect containers, query incidents, and execute runbooks.
+```mermaid
+flowchart LR
+    D[Detect<br/><sub>host, container, HTTP,<br/>TCP, SSL, DNS checks</sub>] --> I[Incident<br/><sub>severity, type,<br/>client, timeline</sub>]
+    I --> A[Investigate<br/><sub>AI agents use live<br/>telemetry + RAG</sub>]
+    A --> P{Policy and<br/>risk gate}
+    P -->|Safe| X[Auto-remediate<br/><sub>restart, re-check,<br/>retry notification</sub>]
+    P -->|Approval required| Q[Human approval<br/>queue]
+    P -->|Forbidden| B[Blocked<br/>and logged]
+    Q --> X
+    X --> E[Explain and audit<br/><sub>rationale, evidence,<br/>execution record</sub>]
+    B --> E
+```
 
-- 12-node `StateGraph` with conditional routing (planner, executor, verifier, self-corrector, goal evaluator)
-- Multi-LLM support: OpenAI, Anthropic, Ollama, Azure OpenAI, Gemini
-- Per-tool risk scoring (0–1) with configurable auto-execute thresholds
-- 6 default policies enforcing business rules (no production restarts during business hours, max restart attempts, etc.)
-- RAG pipeline ingesting incidents, audit logs, monitoring history, reports, and runbooks
-- 6 AI memory tables for conversations, incidents, recommendations, and learnings
-- Runbook engine with parallel step groups, conditions, retries, and approval gates
-- 5 built-in AI skills (system analyzer, incident investigator, container manager, report generator, security auditor)
-
-### AI Workforce, Mission Control & Governance
-
-A dedicated multi-agent collaboration layer sits above the LangGraph engine: a `SupervisorAgent` coordinates seven domain agents (`InfrastructureAgent`, `DockerAgent`, `MonitoringAgent`, `IncidentAgent`, `ReportingAgent`, `KnowledgeAgent`, `ComplianceAgent`) that can be dispatched a task, fanned out in parallel, or made to collaborate on one problem. Every AI request — chat, plan, tool call, knowledge search, Docker action, governance approval — becomes a tracked, replayable `Execution` record.
-
-- **AI Workforce** (`/workforce`): create, clone, pause, resume agents; per-agent versions, prompts, permissions, knowledge attachments, trust scoring, and budget tracking — fully database-backed, no placeholder data
-- **Mission Control** (`/mission-control`): live execution visualization with replay mode and multi-agent tracking
-- **AI Governance** (`/governance`): agent registry, action-level audit trail, policy enforcement, anomaly detection
-- **Approvals** (`/approvals`): the human-in-the-loop queue for any action the policy engine classifies as requiring sign-off before it runs
-- **Explanations**: every autonomous action carries a machine-generated rationale and evidence trail, not just a log line
-- **Cost-aware LLM routing (CommandMesh)**: query-complexity scoring automatically routes each request to a `cheap` / `medium` / `frontier` model tier by cost-per-million-tokens, configurable per deployment
-
-### Autonomous Operations
-
-The system doesn't just alert — it acts. The `Guardian` module detects container failures and auto-restarts within configurable cooldowns and max-attempt limits. The healing module can execute predefined remediation actions without human intervention.
-
-- Guardian auto-restart with exponential cooldown
-- Incident lifecycle: Open → Acknowledged → In Progress → Resolved → Closed
-- Notification channels: Email (SMTP), Slack, Discord, PagerDuty, Teams, generic Webhook
-- Full audit trail for every mutation
-- Multi-agent collaboration across Operations, Security, Compliance, and Infrastructure supervisors
-
-### Enterprise Platform
-
-Built for organizations from day one. Multi-tenancy with data isolation at the application layer, a plugin system with 6 plugin types, an integration marketplace with 11 providers, and cross-domain enterprise search across 12 data domains.
-
-- Multi-tenancy: Organizations → Teams → Projects with row-level isolation
-- MSP-style **Clients** workspace (`/clients`): manage the organizations this deployment serves as the boundary for incidents, approvals, and execution evidence
-- Plugin system: Tool, Integration, Skill, Workflow, Notification, Compliance plugins
-- Integration marketplace: GitHub, GitLab, Jira, ServiceNow, Slack, Teams, PagerDuty, Discord, Kubernetes, Prometheus, Grafana
-- Enterprise search across 12 domains: incidents, targets, reports, audit logs, compliance, runbooks, AI conversations, settings, containers, integrations, knowledge, workflows
-- Knowledge management with document upload, directory indexing, semantic search (RAG)
-- Visual workflow designer with storage and execution engine
-- Built-in **MCP server** (`src/mcp_server.py`) exposing system health, containers, incidents, metrics, and monitoring as MCP tools for external AI clients (e.g. Claude Desktop)
-- **Demo login**: one-click, restricted `read_only` session (`AEGISNEX_DEMO_ENABLED=true`) for safely demoing a production deployment without exposing real credentials
-
-### Compliance
-
-Five compliance frameworks with automated assessment engines. Each framework defines controls, the engine runs checks against your infrastructure, and evidence is collected automatically.
-
-- ISO 27001 (114 controls), SOC 2 (65), NIST CSF (98), CIS Controls (153), OWASP Top 10
-- Automated assessments triggered via API or scheduler
-- Evidence collection and report generation
-- Compliance dashboard with per-framework results
-
-### Security Scanning Pipeline
-
-Dockerized security scanners that run as part of your CI/CD pipeline or on a schedule. Results feed into a unified threat matrix.
-
-- Network reconnaissance via Nmap (Dockerized)
-- Application vulnerability auditing via Nuclei (Dockerized)
-- Automated telemetry ingestion into `unified_threat_matrix.json`
-- GitHub Actions CI/CD integration
-
-### Frontend
-
-A Next.js 14 dashboard with 19 route pages, real-time WebSocket updates, and a premium dark theme. Falls back to Jinja2 templates for backend-only deployments.
-
-- 19 app router pages: `dashboard`, `infrastructure`, `containers`, `incidents`, `targets`, `mission-control`, `workforce`, `governance`, `approvals`, `ai`, `mcp`, `integrations`, `notifications`, `reports`, `search`, `audit`, `clients` (+ client detail/unassigned sub-routes), `settings`, `login`
-- Real-time WebSocket streams for dashboard, incidents, containers, targets, container logs
-- Radix UI components + Recharts charts + Tailwind CSS dark theme with glass panels
-- Single API client (`lib/api.ts`) with automatic timeout, retry, and access-token refresh on 401; WebSocket helper (`lib/ws.ts`) with automatic reconnect/backoff
+1. **Detect.** Monitors check host resources (`psutil`), Docker containers, and HTTP, TCP, SSL and DNS targets on a schedule.
+2. **Create an incident.** Failures become structured incidents with severity, type, client and a status lifecycle (open → acknowledged → resolved).
+3. **Investigate.** A LangGraph workflow plans the investigation, calls tools against the live system, checks its own result and corrects itself, drawing on a RAG index of past incidents, audit logs and runbooks.
+4. **Check policy.** Before anything runs, every action is risk-scored and classified as **safe**, **approval required** or **forbidden**. Unregistered agents are denied by default.
+5. **Act.** Safe actions (such as restarting a container within cooldown and retry limits) run automatically. Riskier ones wait in the approval queue.
+6. **Explain.** Each action stores its rationale, evidence and a Mission Control execution record that can be replayed later.
 
 ---
 
 ## Architecture
 
-<p align="center">
-  <img src="assets/diagrams/overall-system.drawio" alt="System Architecture" width="100%">
-</p>
+```mermaid
+flowchart TB
+    subgraph Clients["Interfaces"]
+        UI["Next.js 16 dashboard<br/>(22 pages, WebSockets)"]
+        CLI["CLI<br/>entrypoint.py"]
+        MCPC["External AI clients<br/>(MCP)"]
+    end
 
-The platform is organized into six layers:
+    subgraph API["FastAPI application"]
+        AUTH["Auth and RBAC<br/>JWT, SSO/OIDC, API keys, rate limits"]
+        ROUTES["263 REST endpoints<br/>6 WebSocket streams"]
+        MCPS["MCP server"]
+    end
 
-| Layer | Technology | Responsibility |
-|---|---|---|
-| **Frontend** | Next.js 14 + React 18 + Tailwind | User interface, real-time dashboards |
-| **API** | FastAPI + Uvicorn | 200+ REST endpoints, 5 WebSockets, auth, rate limiting |
-| **Intelligence** | LangGraph + multi-LLM providers | AI workflow execution, tool governance, RAG, memory |
-| **Integrations** | 11 provider modules | External service connectors (GitHub, Slack, PagerDuty, etc.) |
-| **Compliance** | 5 framework engines | Automated assessments, evidence collection |
-| **Data** | SQLite/PostgreSQL, SQLiteMemory, RAG, Search Index | Persistence, AI memory, knowledge retrieval |
+    subgraph AI["AI layer"]
+        GRAPH["LangGraph engine<br/>planner, tool router, verifier,<br/>self-corrector, goal evaluator, ..."]
+        AGENTS["Supervisor + 7 domain agents<br/>infra, docker, monitoring, incident,<br/>reporting, knowledge, compliance"]
+        GOV["Governance<br/>risk scoring, policies, approvals,<br/>anomaly detection"]
+        ROUTER["CommandMesh model routing<br/>cheap / medium / frontier tiers"]
+        LLM["OpenAI · Anthropic · Gemini ·<br/>Azure OpenAI · Ollama"]
+    end
 
-Data flows: `User → FastAPI → Auth → Intelligence Engine (LangGraph) → Tools/Monitors → Response`
+    subgraph Ops["Operations layer"]
+        MON["Monitors<br/>host, Docker, HTTP, TCP, SSL, DNS"]
+        INC["Incidents and notifications<br/>Slack, Discord, email"]
+        HEAL["Guardian and self-healing"]
+        COMP["Compliance engine<br/>ISO 27001, SOC 2, NIST CSF, CIS, OWASP ASVS"]
+        INT["11 integrations<br/>GitHub, Jira, ServiceNow, Kubernetes, ..."]
+    end
 
-Detailed diagrams: [Architecture](assets/diagrams/overall-system.drawio) · [AI Workflow](assets/diagrams/ai-workflow.drawio) · [Monitoring Pipeline](assets/diagrams/monitoring-pipeline.drawio) · [Deployment](assets/diagrams/deployment.drawio) · [Enterprise](assets/diagrams/enterprise.drawio)
+    DB[("SQLite or PostgreSQL<br/>multi-tenant, Alembic migrations")]
+    OBS["Prometheus /metrics<br/>Grafana dashboards<br/>OpenTelemetry"]
 
-Full architecture documentation: [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [AI_ARCHITECTURE.md](docs/AI_ARCHITECTURE.md)
+    UI --> AUTH
+    CLI --> ROUTES
+    MCPC --> MCPS
+    AUTH --> ROUTES
+    ROUTES --> GRAPH
+    ROUTES --> MON
+    MCPS --> MON
+    GRAPH --> AGENTS
+    AGENTS --> GOV
+    GRAPH --> ROUTER --> LLM
+    GOV --> HEAL
+    MON --> INC
+    INC --> GRAPH
+    ROUTES --> COMP
+    ROUTES --> INT
+    ROUTES --> DB
+    MON --> OBS
+```
+
+More detail: [Architecture](docs/ARCHITECTURE.md) · [AI architecture](docs/AI_ARCHITECTURE.md) · [Agent reference](docs/AGENT_REFERENCE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [API reference](docs/API_REFERENCE.md)
 
 ---
 
-## Quick Start
+## Features
 
-### Prerequisites
+**Monitoring and incidents**
+- Host CPU, memory, disk and network; Docker container health; HTTP, TCP, SSL-expiry and DNS checks
+- Incident lifecycle with severity, client assignment, acknowledge / resolve / reopen
+- Incident notifications to Slack, Discord and email (SMTP); Microsoft Teams and PagerDuty through the integrations layer
+- Prometheus `/metrics` endpoint, with Grafana dashboards in [`grafana/`](grafana/)
 
-- Python ≥ 3.11, Node.js ≥ 18, Docker ≥ 24.0 (optional)
+**AI operations**
+- 15-node LangGraph workflow: planning, tool routing, verification, reflection, self-correction, goal evaluation, risk assessment, policy checks, runbook execution and parallel supervision
+- Supervisor agent coordinating 7 domain agents that can be dispatched individually, fanned out in parallel, or set to collaborate
+- AI Workforce: agent versions, prompts, permissions, knowledge sources, trust scores and daily/monthly budgets
+- Cost-aware routing (CommandMesh), which scores each request's complexity and sends it to a cheap, medium or frontier model tier
+- RAG over uploaded documents, incidents, audit logs and runbooks
+- Runbook engine with parallel steps, conditions, retries and approval gates
 
-### Backend
+**Governance and safety**
+- Per-tool risk scoring with configurable auto-execute thresholds
+- Policy engine (for example "no production restarts during business hours")
+- Human-in-the-loop approval queue and a full action audit trail
+- A machine-generated explanation and evidence trail for every autonomous action
+
+**Platform**
+- Multi-tenancy: organisations → teams → projects, plus an MSP **Clients** workspace
+- JWT authentication, role-based access, SSO (OIDC), API keys, login rate limiting
+- A read-only **demo login** for safely showing a production deployment
+- Built-in **MCP server**, so AI assistants such as Claude Desktop can query the platform directly
+- Compliance assessments for ISO 27001, SOC 2, NIST CSF, CIS Controls and OWASP ASVS (171 controls in total)
+- 11 integrations: GitHub, GitLab, Jira, ServiceNow, Slack, Teams, PagerDuty, Discord, Kubernetes, Prometheus, Grafana
+- Dockerised Nmap and Nuclei scanners in [`modules/`](modules/)
+
+---
+
+## Quick start
+
+**Requirements:** Python 3.11+, Node.js 20+. Docker is optional.
+
+### 1. Backend
 
 ```bash
-git clone https://github.com/your-org/aegisnex.git
-cd aegisnex
-python -m venv venv && source venv/bin/activate
+git clone https://github.com/sultan9723/AegisNex.git
+cd AegisNex
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # then edit AEGISNEX_JWT_SECRET
-python -m src.scripts.init_db
+
+export AEGISNEX_JWT_SECRET=$(python -c "import secrets; print(secrets.token_hex(32))")
+export AEGISNEX_BOOTSTRAP_ADMIN_PASSWORD='choose-a-strong-password'   # creates the "admin" user on first start
+
 uvicorn src.dashboard:app --reload --port 8000
 ```
 
-Open http://localhost:8000 and use the seeded demo administrator account. The default local username is `admin`; set or rotate the password before public deployment.
+The database is created on first start. API docs are at http://localhost:8000/docs.
 
-### Frontend
+`python scripts/generate_secrets.py` prints suitable values for every secret. It never writes them to disk.
+
+### 2. Frontend
 
 ```bash
 cd frontend
 npm install
-npm run dev          # http://localhost:3000
-npm run build        # production build
+BACKEND_INTERNAL_URL=http://localhost:8000 npm run dev
 ```
 
-### Docker
+Open http://localhost:3000 and sign in as `admin` with the password you set.
 
-```bash
-# Grafana + Prometheus stack
-cd grafana && docker compose up -d
-# Grafana: admin/admin at http://localhost:3000
+### 3. Optional extras
 
-# Security scanners
-cd deploy && docker compose up
+| What | How |
+|---|---|
+| AI features | Set `AEGIS_AI_PROVIDER` (`openai`, `anthropic`, `gemini`, `azure`, `ollama`) and that provider's key, e.g. `OPENAI_API_KEY` |
+| PostgreSQL | `AEGISNEX_DATABASE_URL=postgresql://...` |
+| Demo login | `AEGISNEX_DEMO_ENABLED=true` and `AEGISNEX_DEMO_PASSWORD=...` (read-only session) |
+| Production stack | `docker compose -f docker-compose.production.yml up` (backend, frontend, Cloudflare Tunnel) |
+| Demo environment | `docker compose -f docker-compose.demo.yml up` (nginx, redis, postgres and a deliberately failing service) |
+| Grafana + Prometheus | `cd grafana && docker compose up -d` |
 
-# Demo environment (nginx, redis, postgres, failing-service)
-docker compose -f docker-compose.demo.yml up
-```
+Full configuration reference: [Deployment guide](docs/DEPLOYMENT_GUIDE.md) · [Cloudflare Tunnel deployment](docs/CLOUDFLARE_TUNNEL_DEPLOYMENT.md) · [config.yaml](config.yaml)
 
 ### CLI
 
 ```bash
-python entrypoint.py --monitor       # system resource usage
-python entrypoint.py --docker        # running containers
-python entrypoint.py --guardian       # autonomous remediation
-python entrypoint.py --weekly-report  # operational report
+python entrypoint.py --monitor         # system resource usage
+python entrypoint.py --docker          # running containers
+python entrypoint.py --guardian        # autonomous remediation loop
+python entrypoint.py --weekly-report   # operational report
 ```
 
 ---
 
-## Configuration
+## Engineering highlights
 
-AegisNex uses both `.env` (environment variables) and `config.yaml` for configuration.
-
-**Essential:**
-| Variable | Default | Purpose |
-|---|---|---|
-| `AEGISNEX_JWT_SECRET` | — | 256-bit signing secret |
-| `AEGISNEX_DATABASE_URL` | `sqlite:///aegisnex.db` | PostgreSQL for production |
-| `AEGIS_AI_PROVIDER` | `openai` | LLM provider |
-| `OPENAI_API_KEY` | — | Required for OpenAI |
-
-Full reference: [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) · [config.yaml](config.yaml)
+- **Safety before autonomy.** The AI cannot run an action without passing the risk scorer and policy engine. Unknown agents are denied by default, and anything risky waits for a person.
+- **Everything is traceable.** Chats, plans, tool calls and approvals each become an execution record with evidence, so you can always answer "why did the AI do that?".
+- **Built for many tenants.** Incidents, agents, governance records and evidence are scoped to an organisation, and API routes enforce role-based access.
+- **Provider-agnostic AI.** One interface over five LLM providers, plus cost-tiered routing so simple questions don't pay frontier-model prices.
+- **Tested and linted.** 688 tests across auth, tenancy, governance, monitoring, workflows and API routes. CI runs Ruff lint and format checks, the test suite and a production frontend build on every push.
+- **Secure defaults.** Required strong JWT secret, no default credentials, a read-only demo user that can never become admin, and HTTPS redirect for production.
 
 ---
 
-## Technology Stack
+## Running the tests
 
-<div align="center">
-
-| | | | |
-|---|---|---|---|
-| <img src="https://img.shields.io/badge/Python_3.12-3776AB?logo=python" height="28"> | <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi" height="28"> | <img src="https://img.shields.io/badge/LangGraph-FF6F00" height="28"> | <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?logo=sqlalchemy" height="28"> |
-| <img src="https://img.shields.io/badge/Next.js_14-000000?logo=next.js" height="28"> | <img src="https://img.shields.io/badge/React_18-61DAFB?logo=react" height="28"> | <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss" height="28"> | <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript" height="28"> |
-| <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql" height="28"> | <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker" height="28"> | <img src="https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus" height="28"> | <img src="https://img.shields.io/badge/Grafana-F46800?logo=grafana" height="28"> |
-| <img src="https://img.shields.io/badge/OpenTelemetry-000000?logo=opentelemetry" height="28"> | <img src="https://img.shields.io/badge/OpenAI-412991?logo=openai" height="28"> | <img src="https://img.shields.io/badge/pytest-0A9EDC?logo=pytest" height="28"> | <img src="https://img.shields.io/badge/Alembic-000000" height="28"> |
-
-</div>
+```bash
+pip install pytest pytest-asyncio
+pytest                      # 688 passed, 5 skipped
+ruff check src/ && ruff format --check src/
+cd frontend && npm run lint && npm run build
+```
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
-aegisnex/
-├── src/                     # Python backend (40+ modules)
-│   ├── dashboard.py         # FastAPI app factory, 200+ routes, 5 WebSockets
-│   ├── intelligence/        # LangGraph AI engine — graph, tools, risk, policy, RAG, memory, runbooks
-│   ├── agents/               # Multi-agent workforce (1 supervisor + 7 domain agents)
-│   ├── ai_workforce.py       # Agent lifecycle, versions, trust scoring, budgets
-│   ├── mission_control.py    # Execution tracking/replay for every AI request
-│   ├── ai_governance.py      # Agent registry, action audit, anomaly detection
-│   ├── guardian.py / healing.py / policy_engine.py   # Autonomous remediation + safety gates
-│   ├── monitor.py, docker_scanner.py, http_monitor.py, ssl_monitor.py,
-│   │   tcp_monitor.py, dns_monitor.py                # Infrastructure monitors
-│   ├── integrations/         # Marketplace + 11 provider modules + MCP/AI provider status
-│   ├── compliance/           # 5 compliance frameworks (ISO 27001, SOC 2, NIST, CIS, OWASP)
-│   ├── plugins/               # Plugin registry (6 types: tool/integration/skill/workflow/notification/compliance)
-│   ├── skills/                # 5 built-in AI skills
-│   ├── knowledge/, search/    # Document RAG pipeline + 12-domain enterprise search
-│   ├── multitenant/            # Organization → Team → Project isolation
-│   ├── workflow_designer/      # Visual workflow engine + storage
-│   ├── mcp_server.py           # AegisNex-as-MCP-server for external AI clients
-│   └── platform_db.py          # Single repository, SQLite or PostgreSQL by URL
-├── frontend/                # Next.js 14 dashboard (19 routes, components in components/)
-├── grafana/                 # Prometheus + Grafana with 4 dashboards
-├── modules/                 # Dockerized Nmap + Nuclei scanners (decoupled recon pipeline)
-├── scripts/generate_secrets.py  # Generates JWT/demo/Fernet secrets — prints only, never writes files
-├── tests/                   # Test suite
-└── docs/                    # Documentation files
+AegisNex/
+├── src/                    FastAPI backend
+│   ├── dashboard.py        app factory and API routes
+│   ├── routers/            auth and monitoring routers
+│   ├── intelligence/       LangGraph engine, tools, risk, policy, RAG, memory, runbooks, LLM providers
+│   ├── agents/             supervisor and domain agents
+│   ├── ai_workforce.py     agent lifecycle, versions, trust scores, budgets
+│   ├── mission_control.py  execution tracking and replay
+│   ├── ai_governance.py    agent registry, action audit, anomaly detection
+│   ├── commandmesh_routing.py  cost-tiered model routing
+│   ├── guardian.py, healing.py, policy_engine.py   autonomous remediation and safety gates
+│   ├── compliance/         5 compliance frameworks
+│   ├── integrations/       11 provider connectors
+│   ├── multitenant/        organisations, teams, projects
+│   └── mcp_server.py       MCP server for external AI clients
+├── frontend/               Next.js 16 + TypeScript + Tailwind dashboard
+├── tests/                  688 tests
+├── alembic/                database migrations
+├── grafana/                Prometheus and Grafana stack
+├── modules/                Dockerised Nmap and Nuclei scanners
+├── docs/                   architecture, API, deployment and admin guides
+└── assets/                 screenshots and architecture diagrams (draw.io)
 ```
-
-Full structure: [REPOSITORY_STRUCTURE.md](docs/REPOSITORY_STRUCTURE.md)
 
 ---
 
 ## Documentation
 
-| Document | Description |
+| Guide | What's inside |
 |---|---|
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture, data flow, security model |
-| [AI_ARCHITECTURE.md](docs/AI_ARCHITECTURE.md) | LangGraph workflow, tool registry, provider system |
-| [API_REFERENCE.md](docs/API_REFERENCE.md) | Complete API reference (200+ endpoints) |
-| [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) | Production deployment, Docker, Kubernetes, scaling |
-| [DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md) | Development setup, coding conventions, extending |
-| [ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) | User management, multi-tenant admin, troubleshooting |
-| [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | Database tables, indexes, migrations |
-| [ROADMAP.md](docs/ROADMAP.md) | Completed, in-progress, and planned features |
-| [CHANGELOG.md](CHANGELOG.md) | Release history |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
-| [SECURITY.md](SECURITY.md) | Security policy |
+| [Architecture](docs/ARCHITECTURE.md) | System design, data flow, security model |
+| [AI architecture](docs/AI_ARCHITECTURE.md) | LangGraph workflow, tool registry, providers |
+| [API reference](docs/API_REFERENCE.md) | REST and WebSocket endpoints |
+| [Deployment guide](docs/DEPLOYMENT_GUIDE.md) | Docker, production configuration, scaling |
+| [Developer guide](docs/DEVELOPER_GUIDE.md) | Local setup, conventions, extending the platform |
+| [Admin guide](docs/ADMIN_GUIDE.md) | Users, tenants, troubleshooting |
+| [Roadmap](docs/ROADMAP.md) | Shipped, in progress and planned work |
+| [Changelog](CHANGELOG.md) | Release history |
 
 ---
 
 ## Roadmap
 
-**Completed:** Config system · Health checks · Incident lifecycle · Email/Slack/Discord notifications · Next.js + Jinja2 dashboards · Prometheus + 4 Grafana dashboards · LangGraph AI engine (12 nodes, 5 providers) · Tool governance (risk, policy, approvals) · RAG pipeline · Memory store · Runbook engine · Multi-agent system (4 supervisors) · Multi-tenancy · 5 compliance frameworks · Integration marketplace (11 providers) · Enterprise search (12 domains) · Plugin system (6 types) · Knowledge management · Workflow designer · Security scanner pipeline (Nmap + Nuclei) · 35+ tests · CLI entrypoint
-
-**In progress:** Advanced RBAC · Helm chart · AI learning refinement
-
-**Planned:** Plugin SDK · Terraform provider · ML anomaly detection · SIEM integration
+- **In progress:** advanced RBAC, Helm chart, refinement of how the AI learns from past incidents
+- **Next:** streaming support and semantic caching for the CommandMesh LLM proxy, tamper-evident audit records, cost-reduction benchmarks
+- **Planned:** plugin SDK, Terraform provider, ML-based anomaly detection, SIEM integration
 
 ---
 
 ## Contributing
 
-We welcome contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
-
-```bash
-pip install -r requirements.txt -r local-requirements.txt
-ruff format . && ruff check --fix . && mypy src/ && pytest
-```
-
----
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please run `ruff check`, `ruff format` and `pytest` before opening a PR.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE) © Sultan Qaiser
 
----
+## Author
 
-<p align="center">
-  <a href="https://github.com/your-org/aegisnex/issues">Report Bug</a> •
-  <a href="https://github.com/your-org/aegisnex/discussions">Discussions</a> •
-  <a href="mailto:maintainers@aegisnex.io">Contact</a>
-</p>
+**Sultan Qaiser** builds AI systems for infrastructure and security operations.
+[GitHub](https://github.com/sultan9723) · [LinkedIn](https://www.linkedin.com/in/sultan-qaiser-4780281b7)

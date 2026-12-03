@@ -1,46 +1,35 @@
 # Screenshot Checklist
 
-Placeholder files exist for all items below. Replace with actual screenshots (PNG, 1440×900 recommended).
+All screenshots are captured from a locally running build: the FastAPI backend plus the production Next.js build, logged in as an admin. Live monitoring targets, including one intentionally failing HTTP service, generate a real incident. Agents, clients and policy evaluations are created through the public API, so every number shown comes from the platform itself.
 
-## README Hero
+## In the README
 
-| File | Description | Status |
+| File | Page | Status |
 |---|---|---|
-| `hero.png` | Product logo/banner with tagline and badges | Placeholder |
+| `hero.png` | Marketing landing page | Done |
+| `dashboard-overview.png` | `/dashboard`: health, live metrics, active incidents, activity feed | Done |
+| `incidents.png` | `/incidents`: incident list with severity, client assignment and actions | Done |
+| `mission-control.png` | `/mission-control`: tracked AI executions (policy checks) | Done |
+| `ai-workforce.png` | `/workforce`: registered agents with trust score, success rate and cost | Done |
+| `ai-chat.png` | `/ai`: AI workspace (chat, tools, runbooks, policies) | Done |
+| `infrastructure.png` | `/infrastructure`: host CPU, memory, disk, network and system info | Done |
+| `clients.png` | `/clients`: MSP client workspaces | Done |
+| `integrations.png` | `/integrations`: AI providers and integration status | Done |
+| `mcp-tools.png` | `/mcp`: tools exposed over the MCP server | Done |
+| `audit-log.png` | `/audit`: chronological audit trail | Done |
+| `login.png` | `/login` | Done |
 
-## Feature Screenshots
+## Still to capture
 
-| File | What to Capture | Status |
-|---|---|---|
-| `dashboard-overview.png` | Main dashboard: 4 KPI cards, charts, incidents table, notifications feed | Placeholder |
-| `ai-chat.png` | AI operations page with a completed workflow execution showing plan, steps, result | Placeholder |
-| `incidents.png` | Incidents list with severity badges, status column, timeline view on detail | Placeholder |
-| `containers.png` | Container management page: running/stopped/unhealthy counts, container list, logs | Placeholder |
-| `infrastructure.png` | Infrastructure monitoring: real-time CPU/memory/disk gauges, network charts | Placeholder |
-| `integrations.png` | Integration marketplace: grid of 11 provider cards with connect/configure buttons | Placeholder |
-| `compliance.png` | Compliance dashboard: per-framework scores, control lists, assessment history | Placeholder |
-| `grafana-dashboard.png` | Grafana infrastructure dashboard: CPU, memory, disk, network timeseries | Placeholder |
+| Suggested file | What it needs |
+|---|---|
+| `containers.png` | A host with Docker running and a few containers (the screenshot environment had no Docker) |
+| `grafana-dashboard.png` | The `grafana/` Prometheus + Grafana stack running |
+| `ai-chat-answer.png` | An LLM provider key configured, then a completed AI investigation |
 
-## Additional Screenshots (Not Yet Added)
+## Guidelines
 
-| Suggested File | What to Capture | Priority |
-|---|---|---|
-| `login.png` | Login page with email/password fields, dark theme | Medium |
-| `settings.png` | Settings page showing config sections | Low |
-| `search.png` | Enterprise search results page | Low |
-| `audit-log.png` | Audit log table with filters | Low |
-| `runbook-execution.png` | Runbook execution detail view | Low |
-| `mcp-tools.png` | MCP tools marketplace | Low |
-| `notifications.png` | Notification channels configuration | Low |
-| `targets.png` | Monitoring targets list + create form | Low |
-
-## General Screenshot Guidelines
-
-1. **Resolution**: 1440×900 px (standard laptop). Also provide @2x (2880×1800) for retina.
-2. **Browser**: Chrome/Edge in dark mode. No dev tools, bookmarks, or extensions visible.
-3. **Data**: Use realistic demo data — container names like `api-gateway`, `auth-service`, `postgres-primary`.
-4. **State**: Show a healthy system with 1-2 active incidents for visual interest.
-5. **Format**: PNG lossless. Compress with `pngquant` or similar.
-6. **Naming**: kebab-case. Match the placeholder file names exactly.
-7. **Placement**: All screenshots in `assets/screenshots/`.
-8. **Annotate**: If needed, use subtle numbered callouts (white circles, 24px, `rgba(0,0,0,0.7)` background).
+1. 1440×900 viewport, captured at 2× and saved at 1600 px wide.
+2. No browser chrome, dev tools or extensions.
+3. Use realistic data; never real customer names, hosts or credentials.
+4. kebab-case file names, stored in `assets/screenshots/`.
